@@ -1,0 +1,57 @@
+:root {
+    color-scheme: light dark;
+    --ink: #172945;
+    --accent: #214e9d;
+    --paper: #fcfdff;
+    --line: #d7dfee;
+    --note: #edf3ff;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e4ecfc;
+        --accent: #accaff;
+        --paper: #101b2c;
+        --line: #374e6b;
+        --note: #1b2c46;
+    }
+}
+* { box-sizing: border-box }
+body {
+    color: var(--ink);
+    background: var(--paper);
+    font: 1.12rem/1.6 system-ui, sans-serif;
+    max-width: 43rem;
+    padding: 0 1.25rem 2rem;
+    margin: auto;
+    overflow-wrap: anywhere;
+}
+header, footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1.25rem 0;
+    font-size: 1rem;
+}
+header { border-bottom: 1px solid var(--line) }
+footer { margin-top: 2rem; border-top: 1px solid var(--line) }
+a { color: var(--accent); text-underline-offset: .2em }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: .2rem }
+.brand { display: flex; align-items: center; gap: .7rem; font-weight: 750; text-decoration: none }
+.brand::before {
+    content: "";
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 22%;
+    background: url("AppIcon.png") center / cover no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+    .brand::before { background-image: url("AppIcon-dark.png") }
+}
+h1, h2 { line-height: 1.15; letter-spacing: -.025em }
+h1 { margin: 2rem 0 1rem; font-size: clamp(2rem, 6vw, 2.8rem) }
+h2 { margin: 1.7rem 0 .45rem; font-size: 1.35rem }
+p { margin: .55rem 0 }
+.contact { background: var(--note); border-radius: .9rem; padding: 1rem 1.2rem; margin-top: 1.5rem }
+.contact h2 { margin-top: .2rem }
